@@ -133,6 +133,7 @@
     rollLog: [],
     builderOpen: false,
     builderStep: 1,
+    builderMobilePane: "steps",
     gateOpen: null
   };
 
@@ -1228,10 +1229,25 @@
     return null;
   }
 
+  // Touch and stylus devices have no true hover, so hover previews and hover tooltips are skipped there.
+  function isCoarsePointer() {
+    try {
+      return Boolean(
+        typeof navigator !== "undefined" &&
+        Number(navigator.maxTouchPoints) > 0 &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(hover: none) and (pointer: coarse)").matches
+      );
+    } catch {
+      return false;
+    }
+  }
+
   function applyRoleUi() {
+    const text = isCoarsePointer() ? "Tap any card to select" : "Hover to preview · click to commit";
     ["species", "class"].forEach((side) => {
       const hint = document.querySelector(`[data-role-hint="${side}"]`);
-      if (hint) hint.textContent = "Hover to preview · click to commit";
+      if (hint) hint.textContent = text;
     });
   }
 
@@ -2443,6 +2459,8 @@
     const status = st || builderStatus(p);
     if (el.builderTitle) el.builderTitle.textContent = String(state.charName || "").trim() || "New Character";
     if (el.builderProgress) el.builderProgress.textContent = `${status.doneCount} / 5 Steps`;
+    const stepsTab = el.builderView ? el.builderView.querySelector('.bm-tab[data-builder-pane="steps"]') : null;
+    if (stepsTab) stepsTab.textContent = `✎ Edit Steps · ${status.doneCount}/5`;
     if (el.tabSheet) {
       status.steps.forEach((s) => {
         const card = el.tabSheet.querySelector(`[data-step="${s.n}"]`);
@@ -2520,8 +2538,24 @@
     window.scrollTo(0, 0);
   }
 
+  // Mobile builder shows one pane at a time: the editable steps or the live 2024 sheet.
+  function setBuilderMobilePane(pane) {
+    const next = pane === "preview" ? "preview" : "steps";
+    state.builderMobilePane = next;
+    if (el.builderView) {
+      el.builderView.dataset.mobilePane = next;
+      el.builderView.querySelectorAll(".bm-tab[data-builder-pane]").forEach((t) => {
+        const on = t.dataset.builderPane === next;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-selected", String(on));
+      });
+    }
+    return next;
+  }
+
   function jumpToStep(n) {
     state.builderStep = clamp(Number(n) || 1, 1, 5);
+    setBuilderMobilePane("steps");
     const card = document.getElementById(`builder-step-${state.builderStep}`);
     if (card && typeof card.scrollIntoView === "function") card.scrollIntoView({ behavior: "smooth", block: "start" });
     if (card) { card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1200); }
@@ -3798,6 +3832,7 @@
       upHoverTimer = setTimeout(() => setPreview(build), delayMs);
     };
     const onUpEnter = (e) => {
+      if (e.type === "mouseover" && isCoarsePointer()) return;
       const card = e.target.closest("[data-apply-sp]");
       if (!card) return;
       scheduleUpPreview(buildFromApplyCard(card), 12);
@@ -3822,6 +3857,26 @@
     document.querySelectorAll("#workspace .tab-content").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `tab-${name}`);
     });
+    scrollTabIntoStrip(name);
+  }
+
+  // Keeps the active tab visible inside the horizontal tab strip without moving the window vertically.
+  function scrollTabIntoStrip(name) {
+    const bar = el.tabBar;
+    if (!bar || bar.scrollWidth <= bar.clientWidth) return false;
+    const tab = el.tabs.find((t) => t.dataset.tab === name);
+    if (!tab) return false;
+    const pad = 8;
+    const barRect = bar.getBoundingClientRect();
+    const tabRect = tab.getBoundingClientRect();
+    let next = bar.scrollLeft;
+    if (tabRect.left < barRect.left + pad) next += tabRect.left - barRect.left - pad;
+    else if (tabRect.right > barRect.right - pad) next += tabRect.right - barRect.right + pad;
+    else return false;
+    const clamped = Math.max(0, Math.min(next, bar.scrollWidth - bar.clientWidth));
+    if (Math.abs(clamped - bar.scrollLeft) < 1) return false;
+    bar.scrollLeft = clamped;
+    return true;
   }
 
   if (el.tabBar) {
@@ -3984,6 +4039,9 @@
         state.activeRollSlot = nextOpenSlot();
       }
       sheetMutate(true);
+    } else if ((b = hit("[data-builder-pane]"))) {
+      setBuilderMobilePane(b.dataset.builderPane);
+      window.scrollTo(0, 0);
     } else if ((b = hit("[data-jump-step]"))) {
       jumpToStep(b.dataset.jumpStep);
     } else if ((b = hit("[data-export-anyway]"))) {
@@ -4156,6 +4214,7 @@
     let pointerDown = false;
     const onEnter = (e) => {
       if (e.type === "focusin" && pointerDown) return;
+      if (e.type === "mouseover" && isCoarsePointer()) return;
       const build = buildFromTarget(e.target);
       if (!build) return;
       scheduleHoverPreview(build, e.type === "focusin" ? 0 : 12);
@@ -4218,16 +4277,31 @@
     }
 
     function onOver(e) {
+      if (e.type === "mouseover" && isCoarsePointer()) return;
       const target = e.target instanceof Element ? e.target.closest("[data-dnd-tip]") : null;
       if (target) show(target);
       else if (active) hide();
     }
 
+    // Touch devices get tap-to-toggle on stat terms and the PB badge; tapping anywhere else dismisses.
+    function onTap(e) {
+      if (!isCoarsePointer()) return "skip";
+      const target = e.target instanceof Element ? e.target.closest(".stat-term[data-dnd-tip], .level-pb[data-dnd-tip]") : null;
+      if (target) {
+        if (target === active) { hide(); return "hide"; }
+        show(target);
+        return "show";
+      }
+      if (active) { hide(); return "hide"; }
+      return "none";
+    }
+
     document.addEventListener("mouseover", onOver);
     document.addEventListener("focusin", onOver);
+    document.addEventListener("click", onTap, true);
     document.addEventListener("scroll", hide, true);
     window.addEventListener("blur", hide);
-    return { show, hide, el: tip, get active() { return active; } };
+    return { show, hide, onTap, onOver, el: tip, get active() { return active; } };
   }
 
   const HANDBOOK_PDF = "docs/player-handbook.pdf";
@@ -4284,6 +4358,7 @@
     requestExport, validPdfBytes, scrubPayload, activateTab, summaryText, autoAssign, equipState, rpSuggestions,
     scoreRollSet, syncRolledScores, nextOpenSlot, armRollSlot, clearRollSlot, pickSwapSlot, feedRollSlot, migrateLegacyRolls, sanitizeStored, triggerDieRoll, renderDiceTab,
     prepareGrayscalePortrait, exportPdfBytesAsync, downloadPdf, printSheet, localPdfBytes, printGray, portraitCrop, portraitGrayCache,
-    initHandbookLinks, applyHandbookFallback
+    initHandbookLinks, applyHandbookFallback,
+    setBuilderMobilePane, isCoarsePointer, jumpToStep, scrollTabIntoStrip, applyRoleUi
   };
 })();

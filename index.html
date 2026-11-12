@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="static/styles.css?v=36" />
+  <link rel="stylesheet" href="static/styles.css?v=37" />
 </head>
 <body>
   <div class="app-shell">
@@ -109,8 +109,12 @@
       </section>
     </main>
 
-    <main id="sheet-builder-view" class="sheet-builder-view" aria-label="2024 Character Sheet Builder" hidden>
+    <main id="sheet-builder-view" class="sheet-builder-view" aria-label="2024 Character Sheet Builder" data-mobile-pane="steps" hidden>
       <div id="builder-gate" class="builder-gate" role="alert" hidden></div>
+      <div id="builder-mobile-tabs" class="builder-mobile-tabs" role="tablist" aria-label="Builder View">
+        <button class="bm-tab active" type="button" data-builder-pane="steps" role="tab" aria-selected="true">✎ Edit Steps · 0/5</button>
+        <button class="bm-tab" type="button" data-builder-pane="preview" role="tab" aria-selected="false">📜 Live Sheet</button>
+      </div>
       <div class="builder-layout">
         <section id="tab-sheet" class="builder-steps" aria-label="Builder Steps"></section>
         <aside class="builder-side">
@@ -124,11 +128,11 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="roll-tray" class="roll-tray" aria-live="polite"></div>
   <section id="print-sheet-view" class="print-sheet-view" aria-hidden="true"></section>
-  <script src="js/data.js?v=36"></script>
-  <script src="js/synergy.js?v=36"></script>
-  <script src="js/dice3d.js?v=36"></script>
-  <script src="js/playbook.js?v=36"></script>
-  <script src="js/avatar.js?v=36"></script>
-  <script src="js/app.js?v=36"></script>
+  <script src="js/data.js?v=37"></script>
+  <script src="js/synergy.js?v=37"></script>
+  <script src="js/dice3d.js?v=37"></script>
+  <script src="js/playbook.js?v=37"></script>
+  <script src="js/avatar.js?v=37"></script>
+  <script src="js/app.js?v=37"></script>
 </body>
 </html>

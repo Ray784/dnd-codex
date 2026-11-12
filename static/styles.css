@@ -691,12 +691,20 @@ body {
 
 @media (max-width: 980px) {
   .workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "stage" "species" "class" "detail";
-    padding: 16px;
+    padding: 12px 12px 28px;
+    gap: 12px;
   }
   .stage-panel {
     position: static;
+  }
+  .stage-figure {
+    width: min(100%, 300px);
+    aspect-ratio: 3 / 4;
+    height: auto;
+    max-height: 360px;
+    margin: 6px auto;
   }
   .panel-grid,
   .rp-grid {
@@ -2341,7 +2349,7 @@ body.builder-open .app-shell { min-height: 0; height: auto; }
 }
 
 @media (max-width: 1023px) {
-  .builder-layout { grid-template-columns: 1fr; }
+  .builder-layout { grid-template-columns: minmax(0, 1fr); }
   .sheet24-vitals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sheet24-identity { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -2505,4 +2513,212 @@ a.nav-handbook:focus-visible { text-decoration: none; }
 @media (min-width: 1024px) and (max-width: 1100px) {
   .topbar .brand h1 { max-width: 120px; }
   .topbar .builder-progress { display: none; }
+}
+
+/* v37: responsive mobile and tablet layer. Desktop 1024px and up keeps the 100vh hero lock untouched. */
+.workspace > *,
+.builder-layout > *,
+.card,
+.selector-group,
+.stage-card,
+.field,
+.rp-field { min-width: 0; max-width: 100%; }
+input,
+select,
+textarea { min-width: 0; max-width: 100%; }
+.builder-mobile-tabs { display: none; }
+
+@media (max-width: 1023px) {
+  .topbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 10px;
+    padding: 8px 12px;
+  }
+  .topbar .subtitle { display: none; }
+  .topbar .brand { flex: 1 1 auto; min-width: 0; }
+  .topbar .brand > div { min-width: 0; }
+  .topbar .brand h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-builder-left { flex: 1 1 auto; min-width: 0; }
+  .level-control {
+    display: flex;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    order: 2;
+  }
+  .level-track-wrap { flex: 1 1 auto; min-width: 0; }
+  #level-slider { width: 100%; min-width: 0; }
+  .lvl-step { width: 28px; height: 28px; flex: 0 0 auto; }
+  .topbar-actions {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  body.builder-open .topbar { position: relative; }
+
+  .select-card,
+  .card-grid .select-card { min-height: 84px; }
+  .sub-pill { min-height: 36px; }
+
+  .tabs {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 0 0 auto; white-space: nowrap; min-height: 38px; }
+
+  .builder-mobile-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    margin: 0 0 10px;
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid rgba(245, 196, 81, 0.3);
+    background: rgba(14, 17, 26, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .bm-tab {
+    min-width: 0;
+    min-height: 40px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+  .bm-tab.active {
+    background: var(--surface-2);
+    color: var(--gold-bright);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
+  }
+  .bm-tab:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+  .sheet-builder-view[data-mobile-pane="steps"] .builder-side { display: none; }
+  .sheet-builder-view[data-mobile-pane="preview"] .builder-steps,
+  .sheet-builder-view[data-mobile-pane="preview"] .builder-dice-dock { display: none; }
+}
+
+@media (max-width: 980px) {
+  .stage-card .stage-figure,
+  .stage-figure {
+    width: min(100%, 300px);
+    aspect-ratio: 3 / 4;
+    height: auto;
+    max-height: 360px;
+    margin: 6px auto;
+  }
+}
+
+/* iOS Safari zooms on focus below 16px, so every form control is forced to 16px on phones. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea { font-size: 16px !important; }
+}
+
+@media (max-width: 640px) {
+  .topbar { position: relative; }
+  .topbar-actions {
+    display: grid;
+    width: 100%;
+    gap: 6px;
+  }
+  .topbar-actions.topbar-forge-only { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topbar-actions.topbar-forge-only #btn-open-builder { grid-column: 1 / -1; }
+  .topbar-actions.topbar-builder-only { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topbar-actions .btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-builder-left { flex: 1 1 100%; }
+  #btn-close-builder {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .sheet-builder-view { padding: 8px 8px 28px; }
+  .dock-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    min-height: 0;
+    padding: 6px;
+  }
+  .dock-hud { font-size: 12px; gap: 6px; }
+  .dock-dice {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+  .builder-dice-dock .die-card { min-width: 0; padding: 2px 1px; overflow: hidden; }
+  .builder-dice-dock .die-stage { zoom: 0.44; }
+  .builder-dice-dock .die-label { font-size: 11px; white-space: nowrap; }
+
+  .roll-slot {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "label label actions"
+      "pips base final";
+    gap: 4px 8px;
+    padding: 6px 8px;
+  }
+  .roll-slot > .assign-label { grid-area: label; min-width: 0; }
+  .roll-slot > .roll-pips { grid-area: pips; }
+  .roll-slot > .roll-base { grid-area: base; }
+  .roll-slot > .assign-final { grid-area: final; justify-self: end; white-space: nowrap; }
+  .roll-slot > .roll-actions { grid-area: actions; justify-self: end; }
+  .roll-slot .stat-term,
+  .stat-term { white-space: normal; }
+
+  .roll-tray { left: 8px; right: 8px; bottom: 8px; width: auto; max-width: calc(100vw - 16px); }
+  .toast { left: 12px; right: 12px; bottom: 12px; max-width: calc(100vw - 24px); text-align: center; }
+  .dnd-tooltip { max-width: min(280px, calc(100vw - 16px)); }
+}
+
+@media (max-width: 560px) {
+  .sheet24-hero-row { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .sheet24-portrait { width: 96px; height: 128px; justify-self: center; }
+  .sheet24-hero-meta { width: 100%; }
+  .sheet24-identity { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet24-identity .id-name { grid-column: 1 / -1; }
+  .sheet24-vitals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 420px) {
+  .sheet24-abilities { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 359px) {
+  .card-grid,
+  .selector-group .card-grid { grid-template-columns: minmax(0, 1fr); }
+  .builder-dice-dock .die-stage { zoom: 0.38; }
 }
