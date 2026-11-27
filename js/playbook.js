@@ -476,7 +476,7 @@
         return [attackLeg(cantrip, prog.cantripDice, { spell: true, dice: d, dmgMod: flat, riderDice: riders, label: `${label} beam` })];
       }
       if (/save/i.test(cantrip.notes || "")) {
-        const flat = clId === "cleric" && lv >= 8 && ["light", "twilight"].includes(scId) ? castMod : 0;
+        const flat = clId === "cleric" && lv >= 8 && ["light", "twilight", "knowledge"].includes(scId) ? castMod : 0;
         return [saveLeg(label, { count: d.count * prog.cantripDice, sides: d.sides }, flat, false, 1)];
       }
       const flat = clId === "wizard" && scId === "evocation" && lv >= 10 ? castMod : 0;
@@ -637,6 +637,13 @@
     if (o.reactionDef && clId === "cleric" && scId === "light") {
       foeDis = true;
       acNotes.push("Warding Flare imposes disadvantage on one attack");
+    }
+    if (o.reactionDef && clId === "warlock" && scId === "great-old-one" && lv >= 6) {
+      foeDis = true;
+      acNotes.push("Entropic Ward imposes disadvantage on one attack");
+    }
+    if (clId === "wizard" && scId === "abjuration" && lv >= 2) {
+      acNotes.push(`Arcane Ward soaks ${2 * lv + mods.INT} HP before you take damage`);
     }
     const baseHit = enemyHitChance(o.enemyAtk, base.ac, false, false);
     const tunedHit = enemyHitChance(o.enemyAtk, hitAc, foeAdv, foeDis);
@@ -1047,10 +1054,11 @@
         if (scId === "hexblade") S.push(strike("Hexblade's Curse + Hex Warrior", "Lv 1", "Bonus Action curse", "1/Short Rest", `+${pb} damage vs cursed target · crit on 19–20 · weapon uses CHA`, "Curse the boss, then crit-fish with CHA weapon strikes or blasts.", [R("Curse Bonus", 0, 0, pb)]));
         if (scId === "genie") S.push(strike("Genie's Wrath Rider", "Lv 1", "Once per turn on hit", "Free", `+${pb} elemental damage`, "Add Genie's Wrath to your first hit each turn, usually the first Eldritch Blast beam.", []));
         if (scId === "archfey") S.push(strike("Fey Presence Charm Burst", "Lv 1", "Action", "1/Short Rest", `10 ft cube · WIS save DC ${spellDc} or Charmed or Frightened`, "Frighten clustered melee foes so they cannot close on you.", []));
+        if (scId === "great-old-one") S.push(strike(lv >= 6 ? "Awakened Mind + Entropic Ward Counter" : "Awakened Mind Telepathy Setup", lv >= 6 ? "Lv 6+" : "Lv 1", lv >= 6 ? "Reaction when attacked" : "Free telepathy", lv >= 6 ? "1/Short Rest" : "Free", lv >= 6 ? "Impose Disadvantage on one attack; if it misses, your next attack vs it has Advantage" : "Speak telepathically to any creature within 30 ft", "Coordinate silently, then turn a foe's miss into an Advantage Eldritch Blast.", lv >= 6 ? [hitRoll(true, spellAtk, "Eldritch Blast")] : []));
       } else {
         let flat = 0;
         let note = "";
-        if (clId === "cleric" && lv >= 8 && ["light", "twilight"].includes(scId)) {
+        if (clId === "cleric" && lv >= 8 && ["light", "twilight", "knowledge"].includes(scId)) {
           flat = castMod;
           note = "Potent Spellcasting adds your casting modifier.";
         }
@@ -1075,10 +1083,14 @@
           light: lv >= 2 ? ["Radiance of the Dawn", "Channel Divinity", `30 ft · CON save DC ${spellDc} · 2d10 ${signed(lv)} radiant, half on save`, [R("Radiance of the Dawn", 2, 10, lv)]] : null,
           tempest: lv >= 2 ? ["Destructive Wrath Max Thunder", "Channel Divinity", "Maximize lightning or thunder damage from Thunderwave, Shatter, or Call Lightning", []] : null,
           life: lv >= 8 ? ["Divine Strike Radiant Rider", "Once per turn on weapon hit", `+${lv >= 14 ? 2 : 1}d8 radiant`, [R("Divine Strike", lv >= 14 ? 2 : 1, 8, 0)]] : null,
-          twilight: lv >= 8 ? ["Divine Strike Radiant Rider", "Once per turn on weapon hit", `+${lv >= 14 ? 2 : 1}d8 radiant`, [R("Divine Strike", lv >= 14 ? 2 : 1, 8, 0)]] : null
+          twilight: lv >= 8 ? ["Divine Strike Radiant Rider", "Once per turn on weapon hit", `+${lv >= 14 ? 2 : 1}d8 radiant`, [R("Divine Strike", lv >= 14 ? 2 : 1, 8, 0)]] : null,
+          knowledge: lv >= 2 ? ["Knowledge of the Ages Skill Boost", "Channel Divinity", "Gain proficiency in one skill or tool for 10 minutes", []] : null,
+          nature: lv >= 8 ? ["Divine Strike Elemental Rider", "Once per turn on weapon hit", `+${lv >= 14 ? 2 : 1}d8 cold, fire, or lightning`, [R("Divine Strike", lv >= 14 ? 2 : 1, 8, 0)]] : lv >= 2 ? ["Charm Animals and Plants", "Channel Divinity", `30 ft · WIS save DC ${spellDc} or beasts and plants are Charmed for 1 minute`, []] : null,
+          trickery: lv >= 8 ? ["Divine Strike Poison Rider", "Once per turn on weapon hit", `+${lv >= 14 ? 2 : 1}d8 poison`, [R("Divine Strike", lv >= 14 ? 2 : 1, 8, 0)]] : lv >= 2 ? ["Invoke Duplicity Flank", "Channel Divinity", "Illusory double within 30 ft · Advantage when you and it are both within 5 ft of a foe", []] : null,
+          war: lv >= 8 ? ["Divine Strike Weapon Rider", "Once per turn on weapon hit", `+${lv >= 14 ? 2 : 1}d8 weapon damage`, [R("Divine Strike", lv >= 14 ? 2 : 1, 8, 0)]] : lv >= 2 ? ["Guided Strike +10", "Channel Divinity", "Add +10 to one attack roll after you see the d20", []] : ["War Priest Bonus Attack", "Bonus Action weapon attack", `${Math.max(1, mods.WIS)}/Long Rest extra weapon attack`, [], "Lv 1"]
         };
         const pick = cMap[scId];
-        if (pick) S.push(strike(pick[0], lv >= 8 ? "Lv 8+" : "Lv 2+", pick[1], pick[1] === "Channel Divinity" ? "1 Channel Divinity" : "Free", pick[2], "Domain feature that stacks with your cantrip or spell line.", pick[3]));
+        if (pick) S.push(strike(pick[0], pick[4] || (lv >= 8 && pick[1] !== "Channel Divinity" ? "Lv 8+" : "Lv 2+"), pick[1], pick[1] === "Channel Divinity" ? "1 Channel Divinity" : "Free", pick[2], "Domain feature that stacks with your cantrip or spell line.", pick[3]));
       }
       if (clId === "druid") {
         if (lv >= 2) S.push(strike("Concentration Terrain Spell + Wild Shape", "Lv 2+", "Action cast, later Wild Shape", "Slot + 1 Wild Shape", "Entangle, Spike Growth, or Call Lightning keeps running while you fight in beast form", "Concentration survives Wild Shape, so lock the field first and then brawl or scout as a beast.", []));
@@ -1109,10 +1121,16 @@
         const zMap = {
           evocation: lv >= 2 ? ["Sculpt Spells Safe AoE", "Allies auto-succeed and take no damage from your evocation spells"] : null,
           divination: lv >= 2 ? ["Portent Forced Fail", "Replace a foe's save with a low Portent d20 before your big spell"] : null,
-          bladesinging: lv >= 6 ? ["Bladesong Extra Attack + Cantrip", "Replace one Extra Attack with a cantrip like Booming Blade"] : null
+          bladesinging: lv >= 6 ? ["Bladesong Extra Attack + Cantrip", "Replace one Extra Attack with a cantrip like Booming Blade"] : null,
+          abjuration: lv >= 2 ? [lv >= 6 ? "Arcane Ward + Projected Ward" : "Arcane Ward Shield Battery", `Ward holds ${2 * lv + mods.INT} HP and recharges by 2× spell level on each abjuration cast${lv >= 6 ? " · Reaction to shift it onto an ally" : ""}`] : null,
+          conjuration: lv >= 2 ? [lv >= 6 ? "Benign Transposition Swap" : "Minor Conjuration Prop", lv >= 6 ? "Action teleport 30 ft or swap places with a willing ally" : "Conjure a nonmagical object up to 3 ft for 1 hour"] : null,
+          enchantment: lv >= 2 ? ["Hypnotic Gaze Lock", `Action · WIS save DC ${spellDc} or Charmed and Incapacitated while you keep the gaze`] : null,
+          illusion: lv >= 2 ? ["Improved Minor Illusion", "Create sound and image together with one cast to block sight lines"] : null,
+          necromancy: lv >= 2 ? ["Grim Harvest Kill Heal", "Regain 2× spell level HP, or 3× for necromancy, when your spell kills"] : null,
+          transmutation: lv >= 2 ? [lv >= 6 ? "Transmuter's Stone Buff" : "Minor Alchemy Utility", lv >= 6 ? "Holder gains darkvision, speed, CON save proficiency, or a resistance" : "Turn wood, stone, iron, copper, or silver into another of those for 1 hour"] : null
         };
         const pick = zMap[scId];
-        if (pick) S.push(strike(pick[0], scId === "bladesinging" ? "Lv 6+" : "Lv 2+", "Subclass feature", "Free", pick[1], "Tradition feature that makes your control spells hit harder or safer.", []));
+        if (pick) S.push(strike(pick[0], scId === "bladesinging" || (lv >= 6 && ["abjuration", "conjuration", "transmutation"].includes(scId)) ? "Lv 6+" : "Lv 2+", "Subclass feature", "Free", pick[1], "Tradition feature that makes your control spells hit harder or safer.", []));
       }
     } else {
       S.push(standardChain());
@@ -1202,10 +1220,14 @@
           life: lv >= 2 ? ["Preserve Life", "Channel Divinity", `Split ${5 * lv} HP among allies below half HP`] : null,
           twilight: lv >= 2 ? ["Twilight Sanctuary", "Channel Divinity", `Allies in the aura gain 1d6 ${signed(lv)} temp HP each turn or end Charmed or Frightened`] : null,
           light: ["Warding Flare", "Reaction when attacked", `Impose Disadvantage on the attack · ${Math.max(1, mods.WIS)}/Long Rest`],
-          tempest: ["Wrath of the Storm", "Reaction when hit in melee", `2d8 lightning or thunder · DEX save DC ${spellDc} · ${Math.max(1, mods.WIS)}/Long Rest`]
+          tempest: ["Wrath of the Storm", "Reaction when hit in melee", `2d8 lightning or thunder · DEX save DC ${spellDc} · ${Math.max(1, mods.WIS)}/Long Rest`],
+          knowledge: lv >= 6 ? ["Read Thoughts Suggestion", "Channel Divinity", `Read a creature's thoughts · WIS save DC ${spellDc} · cast Suggestion without a slot`, "Lv 6+"] : ["Blessings of Knowledge Command", "Action", `Command or Sanctuary from the domain list · WIS save DC ${spellDc}`],
+          nature: lv >= 6 ? ["Dampen Elements", "Reaction when you or an ally take elemental damage", "Grant resistance to acid, cold, fire, lightning, or thunder vs that instance", "Lv 6+"] : ["Heavy Armor + Barkskin", "Passive", "Heavy Armor proficiency · Barkskin keeps AC at least 16"],
+          trickery: lv >= 2 ? ["Invoke Duplicity Misdirection", "Channel Divinity", "Illusory double draws attention and lets you cast from its space", lv >= 6 ? "Lv 6+" : "Lv 2+"] : ["Blessing of the Trickster", "Action", "Grant an ally Advantage on Stealth checks for 1 hour"],
+          war: lv >= 6 ? ["War God's Blessing", "Reaction when an ally within 30 ft attacks", "Spend Channel Divinity to give that ally +10 to hit", "Lv 6+"] : ["Heavy Armor + Shield Line", "Passive", "Heavy Armor and martial weapon proficiency keep you on the front line"]
         };
         const pick = cDef[scId];
-        if (pick) D.push(defense(pick[0], pick[1] === "Channel Divinity" ? "Lv 2+" : "Lv 1", pick[1], pick[1] === "Channel Divinity" ? "1 Channel Divinity" : "Free", pick[2], "Domain defense that keeps the line standing.", []));
+        if (pick) D.push(defense(pick[0], pick[3] || (pick[1] === "Channel Divinity" ? "Lv 2+" : "Lv 1"), pick[1], pick[1] === "Channel Divinity" ? "1 Channel Divinity" : "Free", pick[2], "Domain defense that keeps the line standing.", []));
         D.push(defense("Shield of Faith or Sanctuary", "Lv 1", "Bonus Action", "1st slot", "+2 AC with Concentration, or attackers must pass a WIS save", "Protect the frontliner or a downed ally.", []));
       }
       if (clId === "druid") {
@@ -1218,6 +1240,17 @@
       if (clId === "warlock" && scId === "fiend") D.push(defense("Dark One's Blessing", "Lv 1", "When you drop a hostile to 0 HP", "Free", `${Math.max(1, castMod + lv)} temp HP`, "Finish weakened foes to keep your temp HP topped up.", []));
       if (clId === "wizard" && scId === "bladesinging" && lv >= 2) D.push(defense("Bladesong", "Lv 2+", "Bonus Action", `${pb}/Long Rest`, `+${Math.max(1, mods.INT)} AC and to Concentration saves`, "Raise AC and Concentration before diving into melee.", []));
       if (clId === "wizard" && scId === "divination" && lv >= 2) D.push(defense("Portent Defense", "Lv 2+", "Before an enemy attack roll", "Free", "Replace the attack roll with a high or low Portent d20", "Force a miss on a crucial enemy attack.", []));
+      if (clId === "warlock" && scId === "great-old-one" && lv >= 6) D.push(defense("Entropic Ward", "Lv 6+", "Reaction when attacked", "1/Short Rest", "Impose Disadvantage on the attack · a miss grants Advantage on your next attack vs it", "Blunt the boss swing and set up your Eldritch Blast.", []));
+      if (clId === "warlock" && scId === "great-old-one" && lv >= 10) D.push(defense("Thought Shield", "Lv 10+", "Passive", "Free", "Resistance to psychic damage · attackers who deal psychic damage take the same", "Mind blasts bounce back at the caster.", []));
+      if (clId === "wizard" && scId === "abjuration" && lv >= 2) D.push(defense("Arcane Ward", "Lv 2+", "Passive after an abjuration cast", "1/Long Rest to create", `Ward absorbs ${2 * lv + mods.INT} HP · each abjuration spell restores 2× its level`, "Cast Shield or Absorb Elements to top up the ward instead of losing HP.", []));
+      if (clId === "wizard" && scId === "abjuration" && lv >= 6) D.push(defense("Projected Ward", "Lv 6+", "Reaction when a creature within 30 ft takes damage", "Free", "Your Arcane Ward absorbs the damage instead", "Shield a downed or squishy ally with your ward HP.", []));
+      if (clId === "wizard" && scId === "abjuration" && lv >= 10) D.push(defense("Improved Abjuration", "Lv 10+", "Counterspell or Dispel Magic checks", "Free", `Add +${pb} to the ability check`, "Win high-level Counterspell duels.", []));
+      if (clId === "wizard" && scId === "conjuration" && lv >= 6) D.push(defense("Benign Transposition Escape", "Lv 6+", "Action", "1/Long Rest or after a conjuration spell", "Teleport 30 ft or swap with a willing ally", "Pull a grappled ally out or escape a melee pin.", []));
+      if (clId === "wizard" && scId === "conjuration" && lv >= 10) D.push(defense("Focused Conjuration", "Lv 10+", "Concentration on a conjuration spell", "Free", "Damage cannot break your concentration", "Keep summons alive under fire.", []));
+      if (clId === "wizard" && scId === "enchantment" && lv >= 6) D.push(defense("Instinctive Charm", "Lv 6+", "Reaction when attacked within 30 ft", "1/Long Rest per target on success", `WIS save DC ${spellDc} or the attack redirects to the closest other creature`, "Turn a brute's swing onto its own ally.", []));
+      if (clId === "wizard" && scId === "illusion" && lv >= 10) D.push(defense("Illusory Self", "Lv 10+", "Reaction when attacked", "1/Short Rest", "The attack automatically misses", "Delete a crit or a big single hit.", []));
+      if (clId === "wizard" && scId === "necromancy" && lv >= 2) D.push(defense("Grim Harvest Sustain", "Lv 2+", "When your spell kills", "Free", "Regain 2× spell level HP, or 3× for necromancy spells", "Finish weak foes with spells to refill HP.", []));
+      if (clId === "wizard" && scId === "transmutation" && lv >= 6) D.push(defense("Transmuter's Stone Resilience", "Lv 6+", "Passive while carried", "Free", "CON save proficiency or resistance to one element", "Pick CON saves to hold concentration longer.", []));
     }
 
     const spDef = (() => {
@@ -1357,11 +1390,11 @@
         T.open = `Bonus Action: ${sub("hexblade", 1) ? "Hexblade's Curse or Hex" : "Hex"} FIRST → Action: Eldritch Blast ×${beams} beam${beams > 1 ? "s" : ""}`;
         T.openRide = lv >= 2 ? "Agonizing Blast adds CHA to each beam; Repelling Blast pushes 10 ft." : "Each beam rolls to hit separately; Hex adds 1d6 per hit.";
         T.loop = `Action: Eldritch Blast ×${beams} → Bonus Action: move Hex when the target drops`;
-        T.loopRide = sub("genie", 3) ? "Genie's Vessel adds damage once per turn." : sub("fiend", 3) ? "Dark One's Blessing grants temp HP on kills." : "Kite at 120 ft; beams can split between targets.";
+        T.loopRide = sub("genie", 3) ? "Genie's Vessel adds damage once per turn." : sub("fiend", 3) ? "Dark One's Blessing grants temp HP on kills." : sub("great-old-one", 1) ? "Awakened Mind lets you call targets to allies silently within 30 ft." : "Kite at 120 ft; beams can split between targets.";
         T.burst = `Action: Eldritch Blast ×${beams} at the boss with Hex${slot >= 3 ? " or a Pact slot spell for a nova" : ""}`;
-        T.burstRide = sub("hexblade", 1) ? "Hexblade's Curse: crit on 19-20 and +PB damage." : "Pact slots recharge on a Short Rest, so spend freely.";
-        T.hold = lv >= 5 ? "Counterspell" : "Hellish Rebuke if known";
-        T.react = lv >= 5 ? "Counterspell enemy casters; else Hellish Rebuke." : "Hellish Rebuke if known; otherwise save the reaction.";
+        T.burstRide = sub("hexblade", 1) ? "Hexblade's Curse: crit on 19-20 and +PB damage." : sub("great-old-one", 6) ? "After Entropic Ward forces a miss, your next attack vs that foe has Advantage." : "Pact slots recharge on a Short Rest, so spend freely.";
+        T.hold = sub("great-old-one", 6) ? "Entropic Ward" : lv >= 5 ? "Counterspell" : "Hellish Rebuke if known";
+        T.react = sub("great-old-one", 6) ? "Entropic Ward imposes Disadvantage on an attack; Counterspell if a caster matters more." : lv >= 5 ? "Counterspell enemy casters; else Hellish Rebuke." : "Hellish Rebuke if known; otherwise save the reaction.";
         T.reactMove = "Stay at long range behind cover; never be adjacent to a melee foe.";
         break;
       case "cleric":
@@ -1378,11 +1411,11 @@
           T.openRide = "Guiding Bolt gives Advantage to the next attacker.";
           T.loop = "Action: cantrip → Bonus Action: Healing Word to pick up downed allies";
         }
-        T.loopRide = sub("twilight", 2) ? "Twilight Sanctuary feeds temp HP every round." : sub("tempest", 2) ? "Destructive Wrath maximizes thunder or lightning." : "Protect concentration; position near the frontline.";
+        T.loopRide = sub("twilight", 2) ? "Twilight Sanctuary feeds temp HP every round." : sub("tempest", 2) ? "Destructive Wrath maximizes thunder or lightning." : sub("war", 1) ? "War Priest: Bonus Action weapon attack when no spell needs the slot." : sub("trickery", 2) ? "Invoke Duplicity: flank with the double for Advantage and cast from its space." : sub("knowledge", 8) ? "Potent Spellcasting adds WIS to Sacred Flame damage." : sub("nature", 2) ? "Charm Animals and Plants neutralizes beast packs." : "Protect concentration; position near the frontline.";
         T.burst = lv >= 2 ? "Channel Divinity on the boss turn, then your strongest slot" : "Guiding Bolt to set up an ally crit";
-        T.burstRide = "Concentration covers one spell; never stack Spirit Guardians with Bless.";
-        T.hold = sub("light", 1) ? "Warding Flare" : sub("tempest", 1) ? "Wrath of the Storm" : "Opportunity Attack";
-        T.react = sub("light", 1) ? "Warding Flare imposes Disadvantage on an attack." : sub("tempest", 1) ? "Wrath of the Storm punishes a melee hit." : "Opportunity Attack or hold for movement.";
+        T.burstRide = sub("war", 2) ? "Guided Strike adds +10 to the attack that must land." : sub("trickery", 1) ? "Blessing of the Trickster on the rogue before the fight." : sub("knowledge", 2) ? "Knowledge of the Ages grants a skill for the key check." : "Concentration covers one spell; never stack Spirit Guardians with Bless.";
+        T.hold = sub("light", 1) ? "Warding Flare" : sub("tempest", 1) ? "Wrath of the Storm" : sub("nature", 6) ? "Dampen Elements" : sub("war", 6) ? "War God's Blessing" : "Opportunity Attack";
+        T.react = sub("light", 1) ? "Warding Flare imposes Disadvantage on an attack." : sub("tempest", 1) ? "Wrath of the Storm punishes a melee hit." : sub("nature", 6) ? "Dampen Elements grants resistance to an elemental hit." : sub("war", 6) ? "War God's Blessing gives an ally +10 to hit." : "Opportunity Attack or hold for movement.";
         T.reactMove = lv >= 5 ? "Spirit Guardians moves with you; stand in the enemy cluster." : "Stay within 60 ft of allies for Healing Word.";
         break;
       case "druid":
@@ -1414,12 +1447,13 @@
         break;
       case "wizard":
         T.open = sub("bladesinging", 2) ? `Bonus Action: Bladesong FIRST → Action: ${atk}` : "Action: area control spell → Bonus Action: Misty Step if threatened";
-        T.openRide = sub("bladesinging", 2) ? "Bladesong adds INT to AC, speed and concentration saves." : sub("evocation", 2) ? "Sculpt Spells to fireball the enemy without hitting allies." : "Lock down the biggest threat first.";
+        T.openRide = sub("bladesinging", 2) ? "Bladesong adds INT to AC, speed and concentration saves." : sub("evocation", 2) ? "Sculpt Spells to fireball the enemy without hitting allies." : sub("abjuration", 2) ? "Open with an abjuration like Mage Armor or Shield so Arcane Ward is up before the first hit." : sub("enchantment", 2) ? "Hypnotic Gaze locks the closest brute while allies focus." : sub("illusion", 2) ? "Improved Minor Illusion blocks sight lines for free." : sub("conjuration", 2) ? "Summon first; summons soak attacks meant for you." : "Lock down the biggest threat first.";
         T.loop = sub("bladesinging", 6) ? "Action: Attack + cantrip in place of an attack → Bonus Action: none" : "Action: cantrip → Bonus Action: Misty Step if threatened";
+        T.loopRide = sub("necromancy", 2) ? "Grim Harvest heals you when your spell finishes a foe." : sub("transmutation", 6) ? "Transmuter's Stone keeps CON saves proficient for concentration." : sub("abjuration", 2) ? "Recharge Arcane Ward with each abjuration cast." : "Protect concentration; a lost control spell ruins the loop.";
         T.burst = slot >= 3 ? "Fireball or Hypnotic Pattern on the boss group" : "Chromatic Orb or Magic Missile at the boss";
-        T.burstRide = sub("divination", 2) ? "Portent: replace a roll with a foreseen die." : "Bonus action spells limit your Action to a cantrip.";
-        T.hold = "Shield";
-        T.react = lv >= 5 ? "Shield, Absorb Elements or Counterspell." : "Shield +5 AC or Absorb Elements.";
+        T.burstRide = sub("divination", 2) ? "Portent: replace a roll with a foreseen die." : sub("conjuration", 6) ? "Benign Transposition swaps you out of melee or an ally out of danger." : "Bonus action spells limit your Action to a cantrip.";
+        T.hold = sub("illusion", 10) ? "Illusory Self" : sub("enchantment", 6) ? "Instinctive Charm" : sub("abjuration", 6) ? "Projected Ward" : "Shield";
+        T.react = sub("illusion", 10) ? "Illusory Self makes one attack miss; Shield after." : sub("enchantment", 6) ? "Instinctive Charm redirects an attack to another creature." : sub("abjuration", 6) ? "Projected Ward absorbs damage for an ally within 30 ft." : lv >= 5 ? "Shield, Absorb Elements or Counterspell." : "Shield +5 AC or Absorb Elements.";
         T.reactMove = "Stay at range; Shield first, retreat second.";
         break;
       case "bard":

@@ -2136,7 +2136,17 @@ body {
     overflow-y: auto;
     align-content: flex-start;
     flex-shrink: 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 168, 83, 0.45) transparent;
   }
+  /* Thin gold scrollbar for the subclass strip once 8 or 9 chips overflow */
+  .selector-group .sub-strip::-webkit-scrollbar { width: 5px; }
+  .selector-group .sub-strip::-webkit-scrollbar-track { background: transparent; }
+  .selector-group .sub-strip::-webkit-scrollbar-thumb {
+    background: rgba(212, 168, 83, 0.45);
+    border-radius: 999px;
+  }
+  .selector-group .sub-strip::-webkit-scrollbar-thumb:hover { background: rgba(212, 168, 83, 0.75); }
   #character-stage .stage-card,
   .stage-card {
     height: 100%;

@@ -2980,6 +2980,8 @@
       case "warlock":
         S(1, { name: `Hex + ${prog.cantripDice}-Beam Eldritch Blast`, economy: "Bonus Action Hex, then Action", cost: "Pact slot, concentration", formula: `${prog.cantripDice}x 1d10 force + 1d6 necrotic per beam${lvl >= 2 ? ` + ${mods.CHA} with Agonizing Blast` : ""}`, howToUse: "Hex the target, then each Eldritch Blast beam adds Hex damage.", rolls: [{ label: "Eldritch Blast To-Hit", count: 1, sides: 20, bonus: spellAtk, crit: true }, { label: "Eldritch Blast Beam", count: 1, sides: 10, bonus: lvl >= 2 ? mods.CHA : 0, dmg: true }, { label: "Hex", count: 1, sides: 6, bonus: 0, dmg: true }] });
         if (sid === "fiend") D(1, { name: "Dark One's Blessing", trigger: "Reduce a hostile to 0 HP", cost: "None", formula: `Gain ${Math.max(1, mods.CHA + lvl)} temp HP`, howToUse: "Finish weak foes to stack a temp HP buffer." });
+        if (sid === "great-old-one") N(1, "Awakened Mind lets you speak telepathically to any creature within 30 ft.");
+        if (sid === "great-old-one") D(6, { name: "Entropic Ward", trigger: "Reaction when attacked", cost: "1 per Short Rest", formula: "Disadvantage on the attack · Advantage on your next attack if it misses", howToUse: "Spend it on the boss swing, then Eldritch Blast with Advantage." });
         D(1, { name: "Pact Slot Short Rest Cycle", trigger: "Short Rest", cost: "1 hour", formula: "All pact slots return", howToUse: "Ask for a short rest after each fight." });
         N(1, "Pact slots always cast at their highest level and recover on a short rest.");
         break;
@@ -2987,6 +2989,11 @@
         S(3, { name: "Spiritual Weapon + Cantrip", economy: "Bonus Action weapon, Action cantrip", cost: "2nd-level slot, no concentration", formula: `1d8 ${signed(mods.WIS)} force each turn`, howToUse: "Spiritual Weapon attacks every turn as a Bonus Action and does not need concentration.", rolls: [{ label: "Spiritual Weapon", count: 1, sides: 20, bonus: spellAtk, crit: true }, { label: "Spiritual Weapon Damage", count: 1, sides: 8, bonus: mods.WIS, dmg: true }] });
         S(5, { name: "Spirit Guardians + Spiritual Weapon", economy: "Action, then Bonus Action", cost: "3rd and 2nd slots", formula: `3d8 radiant WIS save DC ${dc} per enemy`, howToUse: "Walk into enemies with Guardians running and keep the weapon swinging.", rolls: [{ label: "Spirit Guardians", count: 3, sides: 8, bonus: 0, dmg: true }] });
         D(1, { name: "Healing Word Pickup", trigger: "Bonus Action at range", cost: "1st-level slot", formula: `1d4 ${signed(mods.WIS)} HP`, howToUse: "Revive a downed ally from 60 ft without losing your Action.", rolls: [{ label: "Healing Word", count: 1, sides: 4, bonus: mods.WIS }] });
+        if (sid === "war") S(1, { name: "War Priest Bonus Attack", economy: "Bonus Action weapon attack", cost: `${Math.max(1, mods.WIS)} per Long Rest`, formula: "One extra weapon attack", howToUse: "Attack with your Action, then swing again as a Bonus Action." });
+        if (sid === "war") S(2, { name: "Guided Strike", economy: "After seeing the d20", cost: "1 Channel Divinity", formula: "+10 to one attack roll", howToUse: "Save it for the hit that must land." });
+        if (sid === "trickery") S(2, { name: "Invoke Duplicity Flank", economy: "Action", cost: "1 Channel Divinity, concentration", formula: "Advantage when you and the double are both within 5 ft of a target", howToUse: "Park the double beside the foe, then cast touch spells from its space." });
+        if (sid === "nature") D(6, { name: "Dampen Elements", trigger: "Reaction to elemental damage within 30 ft", cost: "None", formula: "Resistance to that instance", howToUse: "Halve a breath weapon on the frontliner." });
+        if (sid === "knowledge") N(2, "Knowledge of the Ages grants proficiency in one skill or tool for 10 minutes.");
         N(1, "Casting a Bonus Action spell limits your Action spell that turn to a cantrip.");
         break;
       case "druid":
@@ -3010,6 +3017,7 @@
       S(1, { name: cantrip ? `${cantrip.name} Cantrip Engine` : "Damage Cantrip Engine", economy: "Action", cost: "None", formula: cantrip ? `1d20 ${signed(cantrip.toHit)} · ${cantrip.count}d${cantrip.sides}` : `Spell attack ${signed(spellAtk)}`, howToUse: "Spend slots on control and use cantrips for steady damage.", rolls: cantrip ? [hit(cantrip), dmg(cantrip)] : [] });
       D(3, { name: "Misty Step Escape", trigger: "Bonus Action", cost: "2nd-level slot", formula: "Teleport 30 ft", howToUse: "Escape grapples and melee threats, then cast a cantrip." });
       if (cl.id === "sorcerer") S(3, { name: "Quickened Spell + Cantrip", economy: "Bonus Action spell, then Action cantrip", cost: "2 Sorcery Points", formula: "Two casts in one turn", howToUse: "Quicken a leveled spell and follow with a cantrip." });
+      if (cl.id === "wizard" && sid === "abjuration") D(2, { name: "Arcane Ward", trigger: "After an abjuration cast", cost: "1 per Long Rest to create", formula: `Ward absorbs ${2 * lvl + mods.INT} HP`, howToUse: "Cast Shield or Absorb Elements to recharge the ward." });
       N(1, "Concentration ends when you cast another concentration spell or fail a CON save after damage.");
     }
 

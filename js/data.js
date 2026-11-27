@@ -2625,6 +2625,154 @@ window.FORGE_DATA.SUBCLASSES = {
           detail: "Channel Divinity; each target can be healed up to half its max HP."
         }
       ]
+    },
+    {
+      id: "knowledge",
+      name: "Knowledge Domain",
+      focus: "Double-PB Lore Skills + Potent Cantrips",
+      bonus: "Blessings of Knowledge doubles PB on 2 lore skills and Knowledge of the Ages grants any skill or tool on demand",
+      tags: ["skill-monkey", "control-caster"],
+      source: "PHB p.59",
+      lore: "Clerics of gods of learning and secrets who hoard lore, read minds, and add divine force to their cantrips.",
+      subActions: [
+        {
+          name: "Blessings of Knowledge",
+          tier: "Sub-Class",
+          unlock: "Lv 1",
+          economy: "Passive",
+          roll: "2 languages · 2x PB on 2 of Arcana, History, Nature, Religion",
+          detail: "Gain two languages and expertise in two lore skills at 1st level."
+        },
+        {
+          name: "Knowledge of the Ages",
+          tier: "Sub-Class",
+          unlock: "Lv 2",
+          economy: "Action",
+          roll: "Proficiency in any one skill or tool for 10 min",
+          detail: "Channel Divinity; borrow the exact proficiency the scene demands."
+        },
+        {
+          name: "Potent Spellcasting",
+          tier: "Sub-Class",
+          unlock: "Lv 8",
+          economy: "Passive",
+          roll: "+WIS mod to cleric cantrip damage",
+          detail: "Sacred Flame and Toll the Dead add your Wisdom modifier to damage."
+        }
+      ]
+    },
+    {
+      id: "nature",
+      name: "Nature Domain",
+      focus: "Heavy Armor + Druid Cantrip + Dampen Elements",
+      bonus: "Shillelagh WIS melee with Heavy Armor plus reaction elemental resistance for any ally within 30 ft",
+      tags: ["heavy-armor-caster", "damage-mitigation"],
+      source: "PHB p.61",
+      lore: "Clerics of gods of the wild who wear heavy armor, charm beasts and plants, and shield allies from the elements.",
+      subActions: [
+        {
+          name: "Acolyte of Nature",
+          tier: "Sub-Class",
+          unlock: "Lv 1",
+          economy: "Passive",
+          roll: "1 druid cantrip + Animal Handling, Nature, or Survival",
+          detail: "Bonus Proficiency also grants Heavy Armor at 1st level."
+        },
+        {
+          name: "Charm Animals and Plants",
+          tier: "Sub-Class",
+          unlock: "Lv 2",
+          economy: "Action",
+          roll: "WIS save or Charmed · beasts and plants within 30 ft",
+          detail: "Channel Divinity; charmed creatures stay friendly for 1 minute or until harmed."
+        },
+        {
+          name: "Dampen Elements",
+          tier: "Sub-Class",
+          unlock: "Lv 6",
+          economy: "Reaction",
+          roll: "Resistance to acid, cold, fire, lightning, or thunder",
+          detail: "Grant resistance to the triggering damage for you or a creature within 30 ft."
+        },
+        {
+          name: "Divine Strike",
+          tier: "Sub-Class",
+          unlock: "Lv 8",
+          economy: "On Hit",
+          roll: "+1d8 cold, fire, or lightning · 2d8 at Lv 14",
+          detail: "Once per turn on a weapon hit."
+        }
+      ]
+    },
+    {
+      id: "trickery",
+      name: "Trickery Domain",
+      focus: "Stealth Buff + Invoke Duplicity",
+      bonus: "Blessing of the Trickster cancels ally Heavy Armor Stealth disadvantage and Duplicity grants melee Advantage",
+      tags: ["stealth-cover", "control-caster"],
+      source: "PHB p.62",
+      lore: "Clerics of mischief gods who bless infiltrators, cast spells through illusory doubles, and poison their foes.",
+      subActions: [
+        {
+          name: "Blessing of the Trickster",
+          tier: "Sub-Class",
+          unlock: "Lv 1",
+          economy: "Action",
+          roll: "Willing ally gains Advantage on Stealth for 1 hr",
+          detail: "Cancels Heavy Armor Stealth disadvantage for the party tank."
+        },
+        {
+          name: "Invoke Duplicity",
+          tier: "Sub-Class",
+          unlock: "Lv 2",
+          economy: "Action",
+          roll: "Illusory double · cast spells from it · Advantage within 5 ft",
+          detail: "Channel Divinity for 1 minute with Concentration; move the double 30 ft as a Bonus Action."
+        },
+        {
+          name: "Divine Strike",
+          tier: "Sub-Class",
+          unlock: "Lv 8",
+          economy: "On Hit",
+          roll: "+1d8 poison · 2d8 at Lv 14",
+          detail: "Once per turn on a weapon hit."
+        }
+      ]
+    },
+    {
+      id: "war",
+      name: "War Domain",
+      focus: "Heavy Armor + Bonus Attack + +10 Guided Strike",
+      bonus: "Martial weapons and Heavy Armor with WIS-mod bonus attacks and +10 Channel Divinity accuracy",
+      tags: ["heavy-armor-caster", "melee-lean", "frontline"],
+      source: "PHB p.63",
+      lore: "Clerics of war gods who march in heavy armor, swing martial weapons, and guide every critical strike.",
+      subActions: [
+        {
+          name: "War Priest",
+          tier: "Sub-Class",
+          unlock: "Lv 1",
+          economy: "Bonus Action",
+          roll: "Extra weapon attack · WIS mod uses per Long Rest",
+          detail: "After you take the Attack action, make one more weapon attack."
+        },
+        {
+          name: "Guided Strike",
+          tier: "Sub-Class",
+          unlock: "Lv 2",
+          economy: "On Attack",
+          roll: "+10 to one attack roll after seeing the d20",
+          detail: "Channel Divinity; decide before the DM declares hit or miss."
+        },
+        {
+          name: "Divine Strike",
+          tier: "Sub-Class",
+          unlock: "Lv 8",
+          economy: "On Hit",
+          roll: "+1d8 weapon damage type · 2d8 at Lv 14",
+          detail: "Once per turn on a weapon hit."
+        }
+      ]
     }
   ],
   druid: [
@@ -3303,6 +3451,41 @@ window.FORGE_DATA.SUBCLASSES = {
           detail: "Once per short rest; Misty Escape at Lv 6 turns you invisible when damaged."
         }
       ]
+    },
+    {
+      id: "great-old-one",
+      name: "The Great Old One",
+      focus: "30 ft Telepathy + Entropic Ward",
+      bonus: "Awakened Mind speaks silently across languages while Thought Shield resists psychic damage",
+      tags: ["control-caster", "mental-saves"],
+      source: "PHB p.109",
+      lore: "Warlocks touched by an alien entity from the Far Realm who speak mind to mind and twist fate against attackers.",
+      subActions: [
+        {
+          name: "Awakened Mind",
+          tier: "Sub-Class",
+          unlock: "Lv 1",
+          economy: "Passive",
+          roll: "Telepathy with any creature you see within 30 ft",
+          detail: "Speak silently without sharing a language; the target only needs to understand one language."
+        },
+        {
+          name: "Entropic Ward",
+          tier: "Sub-Class",
+          unlock: "Lv 6",
+          economy: "Reaction",
+          roll: "Impose Disadvantage on an attack · Advantage on your next attack if it misses",
+          detail: "Once per short rest when a creature makes an attack roll against you."
+        },
+        {
+          name: "Thought Shield",
+          tier: "Sub-Class",
+          unlock: "Lv 10",
+          economy: "Passive",
+          roll: "Psychic resistance · mind-reading immunity",
+          detail: "Creatures that deal psychic damage to you take the same amount."
+        }
+      ]
     }
   ],
   wizard: [
@@ -3360,6 +3543,216 @@ window.FORGE_DATA.SUBCLASSES = {
           economy: "On Cast",
           roll: "1 + spell level allies auto-save, take 0",
           detail: "Empowered Evocation at Lv 10 adds INT to evocation damage."
+        }
+      ]
+    },
+    {
+      id: "abjuration",
+      name: "School of Abjuration",
+      focus: "Arcane Ward HP Buffer + +PB Counterspell",
+      bonus: "Rechargeable ward absorbs damage before Concentration checks and Improved Abjuration boosts Counterspell",
+      tags: ["damage-mitigation", "concentration"],
+      source: "PHB p.115",
+      lore: "Wizards who specialize in protective magic, weaving a self-renewing ward and unraveling hostile spells.",
+      subActions: [
+        {
+          name: "Arcane Ward",
+          tier: "Sub-Class",
+          unlock: "Lv 2",
+          economy: "Passive",
+          roll: "Ward HP = 2 x wizard level + INT mod",
+          detail: "Created when you cast an abjuration spell; later abjuration casts recharge it by 2 x spell level."
+        },
+        {
+          name: "Projected Ward",
+          tier: "Sub-Class",
+          unlock: "Lv 6",
+          economy: "Reaction",
+          roll: "Ward absorbs damage aimed at an ally within 30 ft",
+          detail: "Leftover damage passes to the ally."
+        },
+        {
+          name: "Improved Abjuration",
+          tier: "Sub-Class",
+          unlock: "Lv 10",
+          economy: "Passive",
+          roll: "+PB to Counterspell and Dispel Magic checks",
+          detail: "Higher-level enemy spells become far easier to stop."
+        }
+      ]
+    },
+    {
+      id: "conjuration",
+      name: "School of Conjuration",
+      focus: "Benign Transposition + Unbreakable Concentration",
+      bonus: "Teleport swaps allies out of danger and Focused Conjuration prevents damage from breaking conjuration Concentration",
+      tags: ["hyper-mobility", "concentration"],
+      source: "PHB p.116",
+      lore: "Wizards who summon objects and creatures from nowhere and blink across the battlefield.",
+      subActions: [
+        {
+          name: "Minor Conjuration",
+          tier: "Sub-Class",
+          unlock: "Lv 2",
+          economy: "Action",
+          roll: "Conjure a nonmagical object up to 3 ft and 10 lb",
+          detail: "The object lasts 1 hour or until it takes damage."
+        },
+        {
+          name: "Benign Transposition",
+          tier: "Sub-Class",
+          unlock: "Lv 6",
+          economy: "Action",
+          roll: "Teleport 30 ft or swap with a willing ally",
+          detail: "Recharges on a Long Rest or when you cast a conjuration spell of 1st level or higher."
+        },
+        {
+          name: "Focused Conjuration",
+          tier: "Sub-Class",
+          unlock: "Lv 10",
+          economy: "Passive",
+          roll: "Damage cannot break Concentration on conjuration spells",
+          detail: "Conjure Animals and Web stay up through any hit."
+        }
+      ]
+    },
+    {
+      id: "enchantment",
+      name: "School of Enchantment",
+      focus: "Hypnotic Gaze Lock + Split Enchantment",
+      bonus: "Slot-free melee incapacitation, reaction attack redirect, and twinned single-target enchantments at Lv 10",
+      tags: ["control-caster", "face"],
+      source: "PHB p.117",
+      lore: "Wizards who bend minds with charm and compulsion, turning foes into puppets.",
+      subActions: [
+        {
+          name: "Hypnotic Gaze",
+          tier: "Sub-Class",
+          unlock: "Lv 2",
+          economy: "Action",
+          roll: "WIS save or Charmed + Incapacitated + speed 0",
+          detail: "Target within 5 ft; sustain each turn with your Action."
+        },
+        {
+          name: "Instinctive Charm",
+          tier: "Sub-Class",
+          unlock: "Lv 6",
+          economy: "Reaction",
+          roll: "WIS save or attacker within 30 ft targets another creature",
+          detail: "Redirect the attack to the closest creature other than you or the attacker."
+        },
+        {
+          name: "Split Enchantment",
+          tier: "Sub-Class",
+          unlock: "Lv 10",
+          economy: "Passive",
+          roll: "Second target on single-target enchantment spells",
+          detail: "Hold Person and Charm Person hit two foes for one slot."
+        }
+      ]
+    },
+    {
+      id: "illusion",
+      name: "School of Illusion",
+      focus: "Malleable Illusions + Auto-Miss Illusory Self",
+      bonus: "Upgraded Minor Illusion cover, reshaped illusions on the fly, and reaction auto-miss decoy at Lv 10",
+      tags: ["stealth-cover", "control-caster"],
+      source: "PHB p.118",
+      lore: "Wizards who craft false sights and sounds that deceive foes and shield allies.",
+      subActions: [
+        {
+          name: "Improved Minor Illusion",
+          tier: "Sub-Class",
+          unlock: "Lv 2",
+          economy: "Passive",
+          roll: "Sound and image in one Minor Illusion cast",
+          detail: "Learn Minor Illusion if you do not already know it."
+        },
+        {
+          name: "Malleable Illusions",
+          tier: "Sub-Class",
+          unlock: "Lv 6",
+          economy: "Action",
+          roll: "Reshape an ongoing illusion spell",
+          detail: "Works on illusions with a duration of 1 minute or longer."
+        },
+        {
+          name: "Illusory Self",
+          tier: "Sub-Class",
+          unlock: "Lv 10",
+          economy: "Reaction",
+          roll: "One attack against you automatically misses",
+          detail: "Once per short rest when a creature makes an attack roll against you."
+        }
+      ]
+    },
+    {
+      id: "necromancy",
+      name: "School of Necromancy",
+      focus: "Grim Harvest Self-Heal + Undead Thralls",
+      bonus: "Regain HP on spell kills and raise tougher, harder-hitting skeletons with Animate Dead",
+      tags: ["con-tank", "control-caster"],
+      source: "PHB p.118",
+      lore: "Wizards who study the forces of life and death, draining foes and commanding undead servants.",
+      subActions: [
+        {
+          name: "Grim Harvest",
+          tier: "Sub-Class",
+          unlock: "Lv 2",
+          economy: "On Kill",
+          roll: "Regain 2x spell level HP · 3x with necromancy spells",
+          detail: "Once per turn when a spell of 1st level or higher kills a creature that is not a construct or undead."
+        },
+        {
+          name: "Undead Thralls",
+          tier: "Sub-Class",
+          unlock: "Lv 6",
+          economy: "Passive",
+          roll: "Extra Animate Dead target · +wizard level HP · +PB weapon dmg",
+          detail: "Animate Dead is always in your spellbook."
+        },
+        {
+          name: "Inured to Undeath",
+          tier: "Sub-Class",
+          unlock: "Lv 10",
+          economy: "Passive",
+          roll: "Necrotic resistance · max HP cannot be reduced",
+          detail: "Wraiths and life drain no longer shrink your HP pool."
+        }
+      ]
+    },
+    {
+      id: "transmutation",
+      name: "School of Transmutation",
+      focus: "Transmuter Stone CON Saves + Polymorph",
+      bonus: "Portable stone grants CON save proficiency, +10 ft speed, darkvision, or elemental resistance to you or an ally",
+      tags: ["concentration", "flexible"],
+      source: "PHB p.119",
+      lore: "Wizards who reshape matter and flesh, crafting stones of power and changing their own form.",
+      subActions: [
+        {
+          name: "Minor Alchemy",
+          tier: "Sub-Class",
+          unlock: "Lv 2",
+          economy: "Action",
+          roll: "Temporarily transmute wood, stone, iron, copper, or silver",
+          detail: "10 minutes of work per cubic foot; lasts 1 hour or until Concentration ends."
+        },
+        {
+          name: "Transmuter's Stone",
+          tier: "Sub-Class",
+          unlock: "Lv 6",
+          economy: "Passive",
+          roll: "CON save prof, +10 ft speed, 60 ft darkvision, or elemental resistance",
+          detail: "Hand the stone to the ally who needs it; a transmutation spell lets you swap the benefit."
+        },
+        {
+          name: "Shapechanger",
+          tier: "Sub-Class",
+          unlock: "Lv 10",
+          economy: "Action",
+          roll: "Polymorph self without a slot · CR 1 or lower beast",
+          detail: "Once per short rest."
         }
       ]
     }
@@ -3468,6 +3861,22 @@ window.FORGE_DATA.LOADOUT = {
       life: {
         action: "Heal with Cure Wounds or Healing Word for extra HP, or Preserve Life to save the party",
         gear: "Mace, shield, chain mail, holy symbol"
+      },
+      knowledge: {
+        action: "Channel Divinity to gain proficiency in any skill, then Command or Sacred Flame with Potent Spellcasting",
+        gear: "Mace, shield, scale mail, holy symbol"
+      },
+      nature: {
+        action: "Cast Spike Growth, then Charm Animals and Plants with Channel Divinity",
+        gear: "Club or quarterstaff, shield, heavy armor, holy symbol"
+      },
+      trickery: {
+        action: "Bless a rogue ally, then Invoke Duplicity to cast spells from your illusion",
+        gear: "Mace, shield, scale mail, holy symbol"
+      },
+      war: {
+        action: "Attack, then use War Priest for a bonus action weapon attack or Guided Strike for +10",
+        gear: "Longsword or warhammer, shield, heavy armor, holy symbol"
       }
     }
   },
@@ -3572,7 +3981,8 @@ window.FORGE_DATA.LOADOUT = {
       },
       fiend: { action: "Blast foes and gain temp HP every time one drops" },
       genie: { action: "Eldritch Blast with bonus damage from your genie patron" },
-      archfey: { action: "Use Fey Presence to charm or frighten a crowd, then Eldritch Blast" }
+      archfey: { action: "Use Fey Presence to charm or frighten a crowd, then Eldritch Blast" },
+      "great-old-one": { action: "Talk telepathically with Awakened Mind, then Eldritch Blast and save Entropic Ward for a big hit" }
     }
   },
   wizard: {
@@ -3586,7 +3996,13 @@ window.FORGE_DATA.LOADOUT = {
         action: "Start Bladesong, then attack and cast a cantrip in melee",
         gear: "Rapier, light armor, spellbook and wand"
       },
-      evocation: { action: "Drop a sculpted Fireball that skips your allies" }
+      evocation: { action: "Drop a sculpted Fireball that skips your allies" },
+      abjuration: { action: "Cast Shield or Mage Armor to charge Arcane Ward, then hold Counterspell" },
+      conjuration: { action: "Summon allies, then Benign Transposition to swap into a safe spot" },
+      enchantment: { action: "Hypnotic Pattern a crowd, then Hypnotic Gaze or Instinctive Charm a single threat" },
+      illusion: { action: "Cast Minor Illusion with improved form to block sight, then Silent Image a wall" },
+      necromancy: { action: "Blast with Toll the Dead and heal on kills with Grim Harvest" },
+      transmutation: { action: "Carry a Transmuter's Stone, then Polymorph or Haste a key ally" }
     }
   }
 };
@@ -3620,7 +4036,11 @@ window.FORGE_DATA.SHORT_LOADOUT = {
       twilight: { action: "Twilight Temp HP" },
       light: { action: "Fireball + Flare" },
       tempest: { action: "Max Thunder Blast", gear: "Warhammer, Heavy Plate" },
-      life: { action: "Boosted Party Heals", gear: "Mace, Chain Mail" }
+      life: { action: "Boosted Party Heals", gear: "Mace, Chain Mail" },
+      knowledge: { action: "Skill Boost & Potent Flame", gear: "Mace, Scale Mail" },
+      nature: { action: "Charm Beasts & Plants", gear: "Club, Heavy Armor" },
+      trickery: { action: "Duplicity Feints", gear: "Mace, Scale Mail" },
+      war: { action: "Bonus Attack & +10 Hit", gear: "Longsword, Heavy Armor" }
     }
   },
   druid: {
@@ -3701,7 +4121,8 @@ window.FORGE_DATA.SHORT_LOADOUT = {
       hexblade: { stats: ["CHA", "CON"], action: "Hexblade Curse Slash", gear: "Pact Blade, Shield" },
       fiend: { action: "Hellfire Temp HP" },
       genie: { action: "Genie Wrath Blast" },
-      archfey: { action: "Fey Charm Blast" }
+      archfey: { action: "Fey Charm Blast" },
+      "great-old-one": { action: "Telepathy & Entropic Ward" }
     }
   },
   wizard: {
@@ -3710,7 +4131,13 @@ window.FORGE_DATA.SHORT_LOADOUT = {
     sub: {
       divination: { action: "Portent Roll Swap" },
       bladesinging: { stats: ["INT", "DEX"], action: "Bladesong Slash", gear: "Rapier, Light Armor" },
-      evocation: { action: "Sculpted Fireball" }
+      evocation: { action: "Sculpted Fireball" },
+      abjuration: { action: "Arcane Ward Tank" },
+      conjuration: { action: "Summons & Teleport Swap" },
+      enchantment: { action: "Hypnotic Gaze Control" },
+      illusion: { action: "Improved Illusions" },
+      necromancy: { action: "Grim Harvest Drain" },
+      transmutation: { action: "Transmuter's Stone Buffs" }
     }
   }
 };
